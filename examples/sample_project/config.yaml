@@ -1,0 +1,13 @@
+# SQLMesh project configuration
+# Uses DuckDB as the default engine (no external setup required).
+
+gateways:
+  local:
+    connection:
+      type: duckdb
+
+default_gateway: local
+
+model_defaults:
+  dialect: duckdb
+  start: 2024-01-01

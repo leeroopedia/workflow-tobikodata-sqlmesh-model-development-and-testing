@@ -1,0 +1,25 @@
+# Workflow configuration for SQLMesh Model Development and Testing
+#
+# These settings control the behavior of the workflow scripts in scripts/.
+# Override any setting via command-line flags.
+
+# Path to the SQLMesh project directory
+project_path: "examples/sample_project"
+
+# SQL dialect for model rendering and transpilation
+default_dialect: "duckdb"
+
+# Development environment settings
+dev_environment: "dev"
+backfill_start: "1 week ago"
+backfill_end: "today"
+
+# Unit test settings
+test_verbosity: 1  # 0=quiet, 1=default, 2=verbose
+
+# Audit settings
+audit_blocking: true  # If true, audit failures prevent promotion
+
+# Production promotion settings
+auto_apply: false     # If true, skips confirmation prompt
+no_gaps: true         # Ensure no data gaps during promotion

@@ -1,0 +1,29 @@
+test_customer_revenue_by_day:
+  model: my_schema.customer_revenue_by_day
+  inputs:
+    my_schema.orders:
+      - order_id: 1
+        customer_id: 1
+        amount: 120.50
+        event_date: 2024-01-01
+      - order_id: 2
+        customer_id: 2
+        amount: 85.00
+        event_date: 2024-01-01
+      - order_id: 3
+        customer_id: 1
+        amount: 200.00
+        event_date: 2024-01-01
+  outputs:
+    query:
+      - customer_id: 1
+        revenue: 320.50
+        order_count: 2
+        event_date: 2024-01-01
+      - customer_id: 2
+        revenue: 85.00
+        order_count: 1
+        event_date: 2024-01-01
+  vars:
+    start: 2024-01-01
+    end: 2024-01-01
